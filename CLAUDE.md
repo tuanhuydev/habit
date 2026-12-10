@@ -21,7 +21,10 @@ habits. Without `?mock` and without the shell, no data loads.
 
 ## Environment
 
-`APP_AUTH_URL` — mfex-api base URL (default `http://localhost:8888`). Set in
+`APP_AUTH_URL` — mfex-api base URL, a full URL with scheme, e.g.
+`https://api.mfex-shell.com` (default `http://localhost:8888`). It is baked in
+at build time, so on Cloudflare set it under the Worker's build variables. A
+bare host gets `https://` added (`utils/url.ts`). Set in
 `.env` (never commit it; see `.env.example`) or the shell environment.
 
 ## Deploy
