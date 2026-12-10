@@ -60,7 +60,7 @@ Types live in `src/types/habit.ts`; query hooks in `src/hooks/api/useHabits.ts`.
 - `today/` — goals, today's habits as tap-to-tick cells, 06–21 hourly schedule, mood, note, quote. `useReflectionDraft` keeps a local draft and autosaves with a debounced `PUT` (`AUTOSAVE_MS`); a pending edit flushes on date change/unmount.
 - `month/` — habits × days grid. Ticks are optimistic (`useSetCheck` patches every cached check range holding the date, rolls back on error). Unscheduled days are greyed; future days disabled. Streak and % come from `/stats`.
 - `habits/` — create/edit (react-hook-form + zod, `habitSchema.ts`), archive, reorder (up/down), delete. Reminders send `daysOfWeek: []` so they follow the habit's schedule.
-- `settings/` — dialog: timezone (browser's until settings are saved) and the daily reflection reminder.
+- `settings/` — dialog: timezone and the daily reflection reminder. mfex-api defaults to UTC; `useSyncTimezone` saves the browser timezone once on first load when settings still say UTC.
 
 Tapping a cell cycles its count `0 → … → targetPerDay → 0`.
 

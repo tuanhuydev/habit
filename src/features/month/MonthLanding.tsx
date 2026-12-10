@@ -20,6 +20,7 @@ import { activeHabits, indexChecks } from '@/utils/checks';
 import { monthDays, monthOf, monthRange } from '@/utils/date';
 
 import { MonthGrid } from './components/MonthGrid';
+import { MonthLegend } from './components/MonthLegend';
 import { MonthPicker } from './components/MonthPicker';
 
 export const MonthLanding = () => {
@@ -99,6 +100,7 @@ export const MonthLanding = () => {
           moods={moods}
         />
       )}
+      {habits.length > 0 && <MonthLegend />}
     </Box>
   );
 };

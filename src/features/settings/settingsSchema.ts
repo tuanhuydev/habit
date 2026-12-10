@@ -21,16 +21,30 @@ export const settingsSchema = z.object({
 
 export type SettingsFormValues = z.infer<typeof settingsSchema>;
 
+/** The API's default timezone, used until the user picks one. */
+export const SERVER_DEFAULT_TIMEZONE = 'UTC';
+
 /**
- * Settings → form. Until the user has saved settings (`updatedAt: null`),
- * the timezone defaults to the browser's.
+ * True while settings still hold the server default and the device is
+ * elsewhere: the app then saves the device's timezone once (see
+ * `useSyncTimezone`).
  */
+export const needsTimezoneSync = (
+  settings: HabitSettings | undefined,
+  deviceZone = browserTimeZone()
+) =>
+  !!settings &&
+  settings.timezone === SERVER_DEFAULT_TIMEZONE &&
+  deviceZone !== SERVER_DEFAULT_TIMEZONE &&
+  isValidTimeZone(deviceZone);
+
+/** Settings → form; the server default reads as the device's timezone. */
 export const settingsToForm = (
   settings: HabitSettings | undefined,
   deviceZone = browserTimeZone()
 ): SettingsFormValues => ({
   timezone:
-    !settings || settings.updatedAt === null || !settings.timezone
+    !settings?.timezone || needsTimezoneSync(settings, deviceZone)
       ? deviceZone
       : settings.timezone,
   reminderEnabled: settings?.reflectionReminder.enabled ?? false,

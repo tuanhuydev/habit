@@ -19,7 +19,7 @@ interface MonthGridProps {
   moods: Map<string, number>;
 }
 
-const CELL = 28;
+const CELL = 24;
 
 /** Habits × days, like the paper planner's monthly page. */
 export const MonthGrid = ({
@@ -32,7 +32,7 @@ export const MonthGrid = ({
 }: MonthGridProps) => {
   const { t, locale } = useHabitTranslation();
   const setCheck = useSetCheck();
-  const columns = `minmax(140px, 200px) repeat(${days.length}, ${CELL}px) 64px 52px`;
+  const columns = `180px repeat(${days.length}, ${CELL}px) 60px 48px`;
 
   return (
     <Box sx={ScrollSx}>

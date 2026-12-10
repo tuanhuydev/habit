@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
   formToSettings,
+  needsTimezoneSync,
   settingsSchema,
   settingsToForm,
 } from './settingsSchema';
@@ -10,15 +11,26 @@ const saved = {
   timezone: 'Asia/Ho_Chi_Minh',
   reflectionReminder: { enabled: true, time: '21:30' },
 };
+const serverDefault = {
+  timezone: 'UTC',
+  reflectionReminder: { enabled: false, time: '21:00' },
+};
 
-describe('settings form', () => {
-  it('defaults the timezone to the device until settings are saved', () => {
+describe('settings', () => {
+  it('syncs the device timezone only over the UTC default', () => {
+    expect(needsTimezoneSync(serverDefault, 'Europe/Paris')).toBe(true);
+    expect(needsTimezoneSync(serverDefault, 'UTC')).toBe(false);
+    expect(needsTimezoneSync(saved, 'Europe/Paris')).toBe(false);
+    expect(needsTimezoneSync(undefined, 'Europe/Paris')).toBe(false);
+  });
+
+  it('shows the device timezone over the server default', () => {
     expect(settingsToForm(undefined, 'Europe/Paris').timezone).toBe(
       'Europe/Paris'
     );
-    expect(
-      settingsToForm({ ...saved, updatedAt: null }, 'Europe/Paris').timezone
-    ).toBe('Europe/Paris');
+    expect(settingsToForm(serverDefault, 'Europe/Paris').timezone).toBe(
+      'Europe/Paris'
+    );
   });
 
   it('keeps a saved timezone', () => {

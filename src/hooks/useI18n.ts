@@ -63,6 +63,9 @@ export const habitTranslations = {
       noHabits: 'No habits yet. Add one on the Habits tab.',
       cellLabel: '{name}, {date}: {count} of {target}',
       notScheduled: 'Not scheduled',
+      legendDone: 'Done',
+      legendPartial: 'Partly done',
+      legendOpen: 'Open',
     },
     habits: {
       add: 'New habit',
@@ -105,7 +108,8 @@ export const habitTranslations = {
     settings: {
       title: 'h@bit settings',
       timezone: 'Timezone',
-      timezoneHint: 'Decides when your day starts and when reminders fire.',
+      timezoneHint:
+        'Decides when your day starts and when reminders fire. Set from this device on first use.',
       useDevice: 'Use this device’s timezone ({tz})',
       reflectionReminder: 'Daily reflection reminder',
       reminderEnabled: 'Remind me to fill in my day',
@@ -178,6 +182,9 @@ export const habitTranslations = {
       noHabits: 'Chưa có thói quen. Thêm ở thẻ Thói quen.',
       cellLabel: '{name}, {date}: {count} trên {target}',
       notScheduled: 'Không có lịch',
+      legendDone: 'Hoàn thành',
+      legendPartial: 'Làm một phần',
+      legendOpen: 'Chưa làm',
     },
     habits: {
       add: 'Thói quen mới',
@@ -220,7 +227,8 @@ export const habitTranslations = {
     settings: {
       title: 'Cài đặt h@bit',
       timezone: 'Múi giờ',
-      timezoneHint: 'Quyết định khi nào một ngày bắt đầu và giờ nhắc nhở.',
+      timezoneHint:
+        'Quyết định khi nào một ngày bắt đầu và giờ nhắc nhở. Lấy từ thiết bị này ở lần dùng đầu.',
       useDevice: 'Dùng múi giờ của thiết bị ({tz})',
       reflectionReminder: 'Nhắc nhở tổng kết ngày',
       reminderEnabled: 'Nhắc tôi ghi lại ngày hôm nay',

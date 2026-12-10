@@ -20,7 +20,6 @@ const db = {
   settings: {
     timezone: 'UTC',
     reflectionReminder: { enabled: false, time: '21:00' },
-    updatedAt: null,
   } as HabitSettings,
 };
 let nextId = 1;
@@ -67,11 +66,7 @@ const handle = (method: string, url: URL, body: Record<string, unknown>) => {
   }
   if (path === '/settings') {
     if (method === 'PUT') {
-      db.settings = {
-        ...db.settings,
-        ...body,
-        updatedAt: new Date().toISOString(),
-      };
+      db.settings = { ...db.settings, ...body };
     }
     return json(db.settings);
   }

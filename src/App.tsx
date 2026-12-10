@@ -12,6 +12,7 @@ import { SettingsDialog } from './features/settings/SettingsDialog';
 import { TodayLanding } from './features/today/TodayLanding';
 import { useHabitTranslation } from './hooks/useI18n';
 import { useLogoutListener } from './hooks/useLogoutListener';
+import { useSyncTimezone } from './hooks/useSyncTimezone';
 import { getStorage, initStorage } from './utils/storage';
 import { visuallyHidden } from './utils/visuallyHidden';
 
@@ -32,6 +33,7 @@ const hasShell = () =>
 const Content: React.FC<Pick<AppProps, 'appBarSlot'>> = ({ appBarSlot }) => {
   const { t } = useHabitTranslation();
   useLogoutListener();
+  useSyncTimezone();
   const [activeTab, setActiveTab] = useState<number>(readStoredTab);
   // Panels mount on first visit and stay mounted afterwards.
   const [visited, setVisited] = useState<Set<number>>(

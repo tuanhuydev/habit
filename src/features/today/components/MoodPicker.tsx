@@ -1,4 +1,4 @@
-import { Box, IconButton, SxProps, Tooltip } from '@mui/material';
+import { Box, IconButton, SxProps, Typography } from '@mui/material';
 
 import { MOOD_COLORS, MoodFace, MOODS } from '@/components/MoodFace';
 import { SectionCard } from '@/components/SectionCard';
@@ -17,7 +17,7 @@ export const MoodPicker = ({ value, onChange }: MoodPickerProps) => {
         {MOODS.map(mood => {
           const selected = value === mood;
           return (
-            <Tooltip key={mood} title={t(`mood.${mood}`)}>
+            <Box key={mood} sx={FaceSx}>
               <IconButton
                 role='radio'
                 aria-checked={selected}
@@ -26,14 +26,21 @@ export const MoodPicker = ({ value, onChange }: MoodPickerProps) => {
                 onClick={() => onChange(selected ? null : mood)}
                 sx={{
                   color: selected ? MOOD_COLORS[mood] : 'text.secondary',
-                  opacity: value === null || selected ? 1 : 0.55,
-                  transform: selected ? 'scale(1.15)' : 'none',
+                  opacity: value === null || selected ? 1 : 0.6,
+                  transform: selected ? 'scale(1.12)' : 'none',
                   transition: 'transform 120ms, opacity 120ms',
                 }}
               >
                 <MoodFace mood={mood} size={34} strokeWidth={1.75} />
               </IconButton>
-            </Tooltip>
+              <Typography
+                variant='caption'
+                aria-hidden
+                color={selected ? 'text.primary' : 'text.secondary'}
+              >
+                {t(`mood.${mood}`)}
+              </Typography>
+            </Box>
           );
         })}
       </Box>
@@ -44,6 +51,11 @@ export const MoodPicker = ({ value, onChange }: MoodPickerProps) => {
 // Styles
 const RowSx: SxProps = {
   display: 'flex',
-  justifyContent: 'space-between',
-  maxWidth: 320,
+  gap: 1.5,
+};
+
+const FaceSx: SxProps = {
+  display: 'flex',
+  flexDirection: 'column',
+  alignItems: 'center',
 };

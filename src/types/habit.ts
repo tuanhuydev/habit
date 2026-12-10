@@ -79,6 +79,4 @@ export interface HabitSettings {
   /** IANA name, e.g. Asia/Ho_Chi_Minh. */
   timezone: string;
   reflectionReminder: { enabled: boolean; time: string };
-  /** `null` until the user first saves settings (when the API sends it). */
-  updatedAt?: string | null;
 }
