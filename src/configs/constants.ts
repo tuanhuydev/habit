@@ -1,4 +1,10 @@
-export const AUTH_URL = process.env.APP_AUTH_URL ?? 'http://localhost:8888';
+import { normalizeBaseUrl } from '../utils/url';
+
+/** mfex-api base, always absolute (see normalizeBaseUrl). */
+export const AUTH_URL = normalizeBaseUrl(
+  process.env.APP_AUTH_URL,
+  'http://localhost:8888'
+);
 
 /** Hourly schedule on the Today page, inclusive. */
 export const SCHEDULE_FIRST_HOUR = 6;
