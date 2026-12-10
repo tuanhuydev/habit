@@ -1,0 +1,3 @@
+# mfex-shell loads remoteEntry.js and chunks from another origin.
+/*
+  Access-Control-Allow-Origin: *

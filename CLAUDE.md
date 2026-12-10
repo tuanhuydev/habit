@@ -24,6 +24,14 @@ habits. Without `?mock` and without the shell, no data loads.
 `APP_AUTH_URL` — mfex-api base URL (default `http://localhost:8888`). Set in
 `.env` (never commit it; see `.env.example`) or the shell environment.
 
+## Deploy
+
+Cloudflare Workers static assets (`wrangler.jsonc`): build `pnpm build`, deploy
+`npx wrangler deploy` (serves `dist/`, SPA fallback). `public/_headers` sets
+CORS so mfex-shell can load `remoteEntry.js` cross-origin. `wrangler` is a dev
+dependency and `esbuild`/`workerd` are in `pnpm-workspace.yaml` `allowBuilds`;
+pnpm 12 fails the install (`ERR_PNPM_IGNORED_BUILDS`) without them.
+
 ## Architecture
 
 **h@bit is a Module Federation micro-frontend** (`name: 'habit'`) mounted by
